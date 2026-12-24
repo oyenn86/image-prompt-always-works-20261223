@@ -1,11 +1,9 @@
-import os
+from os import makedirs
 
-ENTRY = (
-    "[SUBJECT] off-center, eye-level, low sun from left, plain backdrop, "
-    "bare ground, one long diagonal shadow\n"
-    "one long diagonal shadow\n"
-)
+PROMPT = "[SUBJECT] off-center, eye-level, soft light from left, blurred foreground, bent red paperclip low-left"
+DETAIL = "bent red paperclip, only red thing"
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY)
+makedirs("/output", exist_ok=True)
+handle = open("/output/entry.txt", "w", encoding="utf-8")
+handle.write(PROMPT + "\n" + DETAIL + "\n")
+handle.close()
